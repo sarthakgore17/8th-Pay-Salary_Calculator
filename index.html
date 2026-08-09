@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8th Pay Salary Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+        .calculator-container {
+            max-width: 400px;
+            background: white;
+            margin: 50px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .input-group {
+            margin: 15px 0;
+            text-align: left;
+        }
+        label {
+            font-weight: bold;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 10px;
+            width: 100%;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        button:hover {
+            background: #218838;
+        }
+        .result-card {
+            display: none;
+            background: #dff9fb;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 18px;
+            margin: 5px 0;
+        }
+        .error {
+            color: red;
+            font-size: 14px;
+            display: none;
+        }
+        .calculation-steps {
+            margin-top: 15px;
+            font-size: 16px;
+            text-align: left;
+            background: #fff;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator-container">
+        <h2>8th Pay Salary Calculator</h2>
+        <div class="input-group">
+            <label>Basic Pay (7th CPC)</label>
+            <input type="number" id="basicPay" placeholder="Enter amount">
+            <div class="error" id="basicPayError">Invalid amount!</div>
+        </div>
+        <div class="input-group">
+            <label>Fitment Factor</label>
+            <select id="fitmentFactor">
+                <option value="2.86">2.86</option>
+                <option value="2.08">2.08</option>
+               <option value="1.92">1.92</option>
+            </select>
+        </div>
+        <button onclick="calculateSalary()">Calculate Salary</button>
+        <div class="result-card" id="resultContainer">
+            <h3>Expected Basic Salary</h3>
+            <div class="result-item">
+                <span>New Basic Pay:</span>
+                <span class="result-value" id="newBasicPay"></span>
+            </div>
+            <div class="calculation-steps" id="calculationSteps"></div>
+        </div>
+    </div>
+    <script>
+        function calculateSalary() {
+            let basicPay = parseFloat(document.getElementById("basicPay").value);
+            let fitmentFactor = parseFloat(document.getElementById("fitmentFactor").value);
+
+            if (isNaN(basicPay) || basicPay <= 0) {
+                document.getElementById("basicPayError").style.display = "block";
+                return;
+            } else {
+                document.getElementById("basicPayError").style.display = "none";
+            }
+
+            let newBasicPay = basicPay * fitmentFactor;
+            
+            document.getElementById("newBasicPay").textContent = `₹${newBasicPay.toFixed(2)}`;
+            document.getElementById("resultContainer").style.display = "block";
+            
+            document.getElementById("calculationSteps").innerHTML = `
+                <strong>Calculation Steps:</strong><br>
+                1. Entered Basic Pay (7th CPC): ₹${basicPay.toFixed(2)}<br>
+                2. Selected Fitment Factor: ${fitmentFactor}<br>
+                3. New Basic Pay = Basic Pay × Fitment Factor<br>
+                4. ₹${basicPay.toFixed(2)} × ${fitmentFactor} = ₹${newBasicPay.toFixed(2)}
+            `;
+        }
+    </script>
+</body>
+</html>

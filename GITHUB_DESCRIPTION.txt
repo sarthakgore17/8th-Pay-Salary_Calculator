@@ -1,0 +1,1 @@
+Unofficial 8th Pay Salary Calculator — estimate revised basic pay using selectable fitment factors. Built with HTML, CSS and vanilla JavaScript.
